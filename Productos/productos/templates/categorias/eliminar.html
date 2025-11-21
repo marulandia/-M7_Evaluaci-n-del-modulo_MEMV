@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Eliminar Categoría{% endblock %}
+
+{% block content %}
+<h1 class="text-danger mb-4">Eliminar Categoría</h1>
+
+<p>¿Estás seguro de que quieres eliminar la categoría <strong>{{ categoria.nombre }}</strong>?</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button class="btn btn-danger">Sí, eliminar</button>
+    <a href="/categorias/" class="btn btn-secondary">Cancelar</a>
+</form>
+
+{% endblock %}

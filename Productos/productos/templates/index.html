@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="text-center mt-4">
+
+    <h1 class="mb-4">Bienvenido a la App de Productos</h1>
+
+    <p class="lead mb-5">
+        Gestiona tus productos, categorías y etiquetas de forma simple.
+    </p>
+
+    <div class="d-flex justify-content-center gap-3">
+        <a href="/productos/" class="btn btn-primary btn-lg">Ver Productos</a>
+        <a href="/categorias/" class="btn btn-outline-secondary btn-lg">Categorías</a>
+        <a href="/etiquetas/" class="btn btn-outline-dark btn-lg">Etiquetas</a>
+    </div>
+
+</div>
+{% endblock %}

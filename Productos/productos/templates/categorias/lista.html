@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Categorías{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Categorías</h1>
+
+<a href="/categorias/crear/" class="btn btn-primary mb-3">+ Crear Categoría</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for c in categorias %}
+        <tr>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.descripcion|default:"(Sin descripción)" }}</td>
+            <td>
+                <a href="/categorias/{{ c.id }}/editar/" class="btn btn-warning btn-sm">Editar</a>
+                <a href="/categorias/{{ c.id }}/eliminar/" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
