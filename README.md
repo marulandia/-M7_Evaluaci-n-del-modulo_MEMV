@@ -1,2 +1,12 @@
+DESCRIPCIÓN GENERAL
+-----------
 Este proyecto corresponde a una aplicación web desarrollada en Django para administrar productos y su información asociada. La aplicación incluye la creación y gestión de categorías, etiquetas y detalles adicionales de cada producto, utilizando correctamente los distintos tipos de relaciones entre modelos (uno a uno, muchos a uno y muchos a muchos). También incorpora un sistema de usuarios con distintos niveles de acceso mediante grupos y permisos, lo que permite diferenciar perfiles como Manager, Editor y Viewer, mientras que el superusuario se genera directamente desde la terminal para mantener un control completo del sistema. La base de datos utilizada es MySQL, donde Django crea automáticamente las tablas necesarias para cada modelo. La interfaz incluye un menú de navegación con acceso a productos, categorías, etiquetas y las opciones de login, logout y administración, ajustándose al estado de autenticación del usuario. Para ejecutar el proyecto basta con configurar el entorno virtual, instalar las dependencias, aplicar las migraciones y correr el servidor. En conjunto, la aplicación sirve como una práctica completa para integrar modelos, vistas, autenticación, permisos y consultas SQL en un entorno funcional.
+
+MODELOS
+--------
+El sistema está construido alrededor de cuatro modelos principales. 
+1- El primero es Categoría, que representa el tipo o grupo al que pertenece cada producto. Es un modelo simple, pensado para organizar la información y permitir que una misma categoría agrupe varios productos. 
+2- El segundo modelo es Producto, que es el elemento central de la aplicación. Cada producto tiene un nombre, una descripción, un precio y está asociado a una categoría mediante una relación muchos-a-uno. 
+3- Además, cada producto puede tener varias etiquetas y, del mismo modo, una etiqueta puede aplicarse a distintos productos; esto se implementa con una relación muchos-a-muchos a través del modelo Etiqueta, el cual simplemente almacena el nombre de cada etiqueta creada por el usuario. 
+4- Finalmente, está el modelo DetalleProducto, que se utiliza para almacenar información adicional de cada producto, como dimensiones o peso. Esta relación es uno-a-uno, lo que significa que cada producto tiene un único conjunto de detalles y cada conjunto de detalles pertenece solo a un producto. En conjunto, estos cuatro modelos permiten organizar la información de manera clara y flexible, manteniendo una estructura de datos coherente con las necesidades del sistema.
 
